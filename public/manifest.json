@@ -1,0 +1,24 @@
+{
+  "short_name": "Saarthi AI",
+  "name": "Saarthi AI – Offline First Smart Educational Assistant",
+  "name_hindi": "सारथी AI - ऑफलाइन स्मार्ट शैक्षणिक सहायक",
+  "description": "A smart offline-first PWA learning assistant with voice guidance, document OCR, note generator and quiz, optimized for low connectivity.",
+  "icons": [
+    {
+      "src": "/src/assets/images/saarthi_logo_1781530611992.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/src/assets/images/saarthi_logo_1781530611992.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#09090b",
+  "theme_color": "#18181b",
+  "display": "standalone",
+  "orientation": "portrait",
+  "categories": ["education", "utilities"]
+}

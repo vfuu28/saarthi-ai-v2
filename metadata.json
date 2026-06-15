@@ -1,0 +1,6 @@
+{
+  "name": "Saarthi AI",
+  "description": "A smart learning assistant for rural board and scholarship exams with bilingual AI study notes, practice quizzes, voice synthesis, and dynamic Chat guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny all requests
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // User Profile Rules
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) 
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasAll(['userId', 'name', 'grade', 'language'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200;
+      allow update: if isOwner(userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(userId);
+
+      // Student Chats sub-collection rules
+      match /chats/{chatId} {
+        allow read, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(chatId)
+          && request.resource.data.id == chatId
+          && request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(chatId)
+          && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId) && isValidId(chatId);
+
+        // Chat Messages thread rules
+        match /messages/{messageId} {
+          allow read, list: if isOwner(userId);
+          allow create: if isOwner(userId) && isValidId(messageId)
+            && request.resource.data.id == messageId
+            && request.resource.data.chatId == chatId
+            && request.resource.data.userId == request.auth.uid;
+          allow update: if isOwner(userId) && isValidId(messageId)
+            && request.resource.data.userId == resource.data.userId;
+          allow delete: if isOwner(userId) && isValidId(messageId);
+        }
+      }
+
+      // Student Uploaded Documents rules
+      match /documents/{documentId} {
+        allow read, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(documentId)
+          && request.resource.data.id == documentId
+          && request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(documentId)
+          && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId) && isValidId(documentId);
+      }
+
+      // Student Notes rules
+      match /notes/{noteId} {
+        allow read, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(noteId)
+          && request.resource.data.id == noteId
+          && request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(noteId)
+          && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId) && isValidId(noteId);
+      }
+
+      // Student Quizzes rules
+      match /quizzes/{quizId} {
+        allow read, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(quizId)
+          && request.resource.data.id == quizId
+          && request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(quizId)
+          && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId) && isValidId(quizId);
+      }
+    }
+  }
+}

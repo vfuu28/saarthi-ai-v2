@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User preferences and profile data for educational track",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Auth ID of the user" },
+        "name": { "type": "string", "description": "Display name" },
+        "grade": { "type": "string", "description": "Student school grade (e.g., Grade 8, Class 10)" },
+        "language": { "type": "string", "description": "Preferred language: en, hi, mr" },
+        "avatar": { "type": "string", "description": "Avatar placeholder index or URL" },
+        "learningStreak": { "type": "integer", "description": "Number of consecutive active days" },
+        "lastActiveDate": { "type": "string", "description": "ISO date string of last active day" },
+        "questionsAsked": { "type": "integer", "description": "Counter for AI queries" },
+        "quizzesTaken": { "type": "integer", "description": "Counter for completed quizzes" },
+        "averageScore": { "type": "number", "value": "Average score in percentages" }
+      },
+      "required": ["userId", "name", "grade", "language"]
+    },
+    "Chat": {
+      "title": "Chat Session",
+      "description": "A conversation thread with Saarthi AI assistant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique chat session ID" },
+        "userId": { "type": "string", "description": "Owner of this Chat session" },
+        "title": { "type": "string", "description": "Customizable thread title" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Last update timestamp" }
+      },
+      "required": ["id", "userId", "title", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Individual message inside a chat thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique message ID" },
+        "chatId": { "type": "string", "description": "ID of parent Chat thread" },
+        "userId": { "type": "string", "description": "Author user ID" },
+        "role": { "type": "string", "enum": ["user", "assistant"], "description": "Sender role" },
+        "content": { "type": "string", "description": "Text message content" },
+        "timestamp": { "type": "string", "description": "Message timestamp" },
+        "citations": { "type": "array", "description": "List of sources/citations sourced" }
+      },
+      "required": ["id", "chatId", "userId", "role", "content", "timestamp"]
+    },
+    "Document": {
+      "title": "Study Document",
+      "description": "Uploaded student resources used for PDF/OCR and study aids",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique file ID" },
+        "userId": { "type": "string", "description": "Uploader's ID" },
+        "title": { "type": "string", "description": "File name" },
+        "size": { "type": "integer", "description": "Size of the document in bytes" },
+        "type": { "type": "string", "description": "Mime type or extension (pdf, txt, jpg, png)" },
+        "uploadDate": { "type": "string", "description": "Uploaded timestamp" },
+        "textContent": { "type": "string", "description": "Extracted text via OCR or plain reading" },
+        "summary": { "type": "string", "description": "AI-generated high-level summary" }
+      },
+      "required": ["id", "userId", "title", "size", "type", "uploadDate", "textContent"]
+    },
+    "Note": {
+      "title": "Study Note",
+      "description": "Saved study guides and notes either manually written or AI generated",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique note ID" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "title": { "type": "string", "description": "Note heading" },
+        "summary": { "type": "string", "description": "Core summary" },
+        "keyConcepts": { "type": "array", "description": "Key concepts listed" },
+        "definitions": { "type": "array", "description": "Definitions and terms" },
+        "importantFacts": { "type": "array", "description": "Important bullet points" },
+        "contentMarkdown": { "type": "string", "description": "Full generated notes formatted text" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Modification timestamp" }
+      },
+      "required": ["id", "userId", "title", "createdAt", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz Sheet",
+      "description": "Generated study quizzes with score sheets and answers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique Quiz quiz ID" },
+        "userId": { "type": "string", "description": "Student user ID" },
+        "title": { "type": "string", "description": "Quiz title or topic" },
+        "questions": { "type": "array", "description": "JSON array of question schemas (MCQ, Fill in blank, short answers)" },
+        "score": { "type": "integer", "description": "Scored marks" },
+        "maxScore": { "type": "integer", "description": "Maximum marks possible" },
+        "answers": { "type": "array", "description": "User chosen answers" },
+        "completed": { "type": "boolean", "description": "Quiz completion status" },
+        "completedAt": { "type": "string", "description": "Completion ISO date string" }
+      },
+      "required": ["id", "userId", "title", "questions", "score", "maxScore", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Detailed student profile records"
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Chats grouped by student user"
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chronological speech message threads"
+    },
+    "/users/{userId}/documents/{documentId}": {
+      "schema": "Document",
+      "description": "OCR extracted documents metadata"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Generated or manual learning notes"
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Completed quiz sheets and assessments"
+    }
+  }
+}
