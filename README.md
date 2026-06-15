@@ -1,20 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🌟 Saarthi AI – Offline-First Smart Learning Assistant
 
-# Run and deploy your AI Studio app
+Saarthi AI is an offline-first AI-powered educational assistant designed for students in rural and low-connectivity areas. It combines a full-stack web app (React + Node.js + Express) with AI capabilities powered by Google Gemini, along with strong offline learning support using IndexedDB and Service Workers.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/dfe77288-d3ad-43b4-9767-9895bcaff8d0
+## 🚀 Live Features
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 🌐 Online Mode
+When internet is available, Saarthi AI provides:
